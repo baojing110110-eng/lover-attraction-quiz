@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你容易吸引什么样的恋人</title><style>
+:root{--ink:#34423f;--muted:#7d8985;--line:#d9dfda;--apricot:#f2dfcb;--teal:#dceae7}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(circle at 15% 10%,#f6e8d9,transparent 35%),radial-gradient(circle at 90% 85%,#dbeae7,transparent 40%),#ecefeb}.shell{max-width:760px;margin:auto;padding:22px 14px 40px}.card{position:relative;overflow:hidden;min-height:620px;padding:clamp(28px,6vw,60px);border:1px solid #ffffffaa;border-radius:28px;background:#ffffffb9;box-shadow:0 22px 65px #60746b22;backdrop-filter:blur(16px)}.card:before{content:"";position:absolute;width:270px;height:270px;right:-100px;top:-120px;border-radius:50%;background:#f6dfc991;filter:blur(15px);pointer-events:none}.kicker{position:relative;color:#8c9c96;letter-spacing:.28em;font-size:12px}.orb{width:72px;height:72px;margin:35px 0 26px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff9ef,#eac9a9 48%,#b8d5ce 90%);box-shadow:0 0 35px #e6d3bb}.title{font-family:"Noto Serif SC","Songti SC",serif;font-weight:500;letter-spacing:.06em;font-size:clamp(38px,8vw,68px);line-height:1.35;margin:18px 0}.lead,.note{line-height:1.9;color:#71807b}.lead{max-width:490px}.btn{border:0;border-radius:100px;padding:15px 29px;background:#435f59;color:white;font:inherit;cursor:pointer;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:#55766d}.btn:focus-visible,.choice:focus-visible{outline:3px solid #9dbdb3;outline-offset:3px}.ghost{background:transparent;border:1px solid #aabbb4;color:#435f59}.ghost:hover{background:#e4efeb}.actions{margin-top:40px}.note{font-size:12px}.top{display:flex;justify-content:space-between;gap:10px;color:#7e928a;font-size:13px}.track{height:5px;border-radius:8px;background:#e2e9e4;margin:17px 0 55px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#cfae91,#7ea89f);transition:width .35s}.question{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(25px,5vw,38px);line-height:1.5;font-weight:500;margin:20px 0 30px}.choices{display:grid;gap:12px}.choice{width:100%;display:flex;align-items:center;gap:17px;text-align:left;border:1px solid #dce5df;background:#fbfcf9c9;color:var(--ink);padding:18px 20px;border-radius:16px;font:inherit;line-height:1.6;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}.choice:hover{transform:translateX(4px);background:#edf5f0;border-color:#a9c4b8}.letter{font-family:serif;color:#b38f75;font-size:20px}.back{margin-top:30px}.result{text-align:center}.result .orb{margin:26px auto}.type{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(37px,8vw,57px);font-weight:500;margin:8px 0;color:#3c645a}.quote{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(18px,4vw,24px);color:#a67c65;line-height:1.7}.details{text-align:left;display:grid;gap:14px;margin:35px 0}.detail{background:#f7f7f1;border:1px solid #e6e9e0;border-radius:15px;padding:18px 22px;line-height:1.8}.detail b{display:block;margin-bottom:5px;color:#64877c;font-size:13px;letter-spacing:.16em}.egg{background:#eef5f1}.fade{animation:enter .4s ease both}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:600px){.shell{padding:10px 10px 24px}.card{min-height:calc(100svh - 20px);border-radius:22px;padding:28px 22px}.track{margin-bottom:42px}.result .details{margin-top:28px}.result .detail{padding:15px 17px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body><main class="shell"><section id="app" class="card" aria-live="polite"></section></main><script>
+const D=['亲和力','神秘感','稳定感','鲜活度','依赖感','主见度','审美气质'];
+const raw=[
+['朋友问你“在吗”，你通常怎么回？','在呀，怎么啦','先看消息内容再组织回复','直接问需要我做什么','发一个有趣表情包'],
+['一群人初次见面，你更容易','主动接住别人的话','安静听大家聊天','帮忙安排座位和饮品','抛出一个轻松话题'],
+['朋友分享一件开心的小事，你会','马上替他高兴','记住细节，过后再提起','问他想怎样庆祝','顺势讲个让大家笑的故事'],
+['有人说你今天看起来不一样，你会','笑着问哪里不一样','微笑但不解释','坦然接受称赞','开玩笑说是天气加成'],
+['周末临时下雨，你会','约人一起改做室内活动','待在窗边听雨','把原计划换成稳妥方案','突然想出去拍雨景'],
+['群聊忽然安静下来，你通常','回应刚才被忽略的人','觉得安静也挺好','发一条明确的后续安排','丢出一个新鲜话题'],
+['选一家咖啡馆，你最先注意','适不适合聊天','角落有没有自己的空间','座位和光线是否舒服','菜单上有没有特别的东西'],
+['朋友情绪低落时，你倾向','先陪他把话说完','安静地坐在旁边','问要不要一起处理眼前的事','拉他出去散散心'],
+['收到一张手写卡片，你会','认真回一句感谢','留着慢慢看','妥善收进抽屉','拍下它搭配一段小故事'],
+['饭桌上出现短暂冷场，你会','照顾没说上话的人','继续安静吃饭','自然地换个稳妥话题','讲刚发现的趣事'],
+['独处的夜晚，你喜欢','给熟悉的人发近况','留一点只属于自己的时间','收拾好明天要用的东西','随手尝试新歌或新菜'],
+['面对突然的邀约，你通常','先感受对方是否真诚','想一想再答复','确认时间安排','如果有趣就马上出发'],
+['有人向你示好，你第一反应','友善地回应','观察彼此是否合拍','慢慢确认相处是否踏实','觉得新故事也许要开始了'],
+['出门前最后检查的是','有没有忘记回复谁','自己有没有准备好心情','钥匙与路线','今天的小配饰'],
+['你喜欢的家中一角是','能让朋友坐下来聊天的地方','有光影和书的角落','整洁好用的工作台','可以随时更换布置的小空间'],
+['朋友做了新发型，你会','夸他很适合','注意到细微变化','说出哪里搭配得好','提议拍张照片留念'],
+['旅行中迷路了，你会','安抚同行的人','先观察周围','打开地图重新规划','把它当成意外探索'],
+['别人问你意见，你通常','先听听他的想法','给出不太容易被发现的细节','把利弊说清楚','直接说自己的偏好'],
+['你挑礼物时最在意','对方收到时的心情','只有你们懂的小线索','是否实用且耐看','有没有惊喜感'],
+['陌生人和你搭话，你会','自然地聊几句','保持礼貌与一点距离','看场合决定是否继续','如果话题有趣就聊开'],
+['面对审美不同的朋友，你会','好奇他的选择','保留自己的品味','尊重彼此的习惯','推荐一个大胆的新尝试'],
+['计划被打乱时，你往往','先关心大家是否受影响','暂时退一步整理思绪','重新排好优先级','寻找新的可能'],
+['你更常被朋友记住的是','好相处的语气','若有若无的独特感','让人放心的行动','突然冒出的好点子'],
+['你保存照片时更喜欢','有人一起笑的瞬间','无人打扰的光影','值得回看的日常记录','颜色鲜明的意外画面'],
+['有人靠近你的生活节奏，你会','让对方感觉被欢迎','给彼此一点了解的时间','慢慢建立可靠的默契','邀请他体验你的新发现']];
+const profiles=[
+{name:'慕强型',quote:'你站得很稳，光就落在你身上。',eye:'你有自己的方向，也给人从容的安全感。',why:'你的主见与稳定感让对方想靠近，并欣赏你处理生活的方式。',gift:'坚定之外，你也能温柔地听见不同声音。',egg:'“这个人好像很清楚自己要去哪里。我想再多认识一点。”'},
+{name:'治愈依赖型',quote:'你的温柔，像有人替夜晚留了灯。',eye:'和你说话不必急着变好，情绪也能有地方安放。',why:'你的亲和力与照顾人的习惯，让对方愿意分享真实的一面。',gift:'你总能记住旁人以为无人留意的小事。',egg:'“才说了几句，怎么就觉得今天没那么难了？”'},
+{name:'同频玩伴型',quote:'你一出现，日子就多了一个惊叹号。',eye:'你能把普通下午变成值得收藏的小冒险。',why:'你的鲜活度与开放的表达，容易吸引喜欢一起探索的人。',gift:'你有让尴尬瞬间变轻松的本领。',egg:'“如果和这个人一起走，迷路好像也挺有意思。”'},
+{name:'安静守护型',quote:'你不必热闹，也有人想为你停留。',eye:'你有安静的分寸感，让人愿意在旁边陪伴。',why:'你的稳定感与内敛气质，吸引珍惜平和默契的人。',gift:'你知道何时靠近，何时留白。',egg:'“先别打扰。坐在旁边，就觉得很舒服。”'},
+{name:'欣赏才华型',quote:'你什么都没做，就先被人记住了。',eye:'你看世界的角度很特别，细节里藏着自己的表达。',why:'你的审美气质与主见，让对方想听你讲更多想法。',gift:'你能为寻常事物找到独特的光。',egg:'“刚才那个细节，他怎么会想到的？”'},
+{name:'期待被带领型',quote:'你迈出一步，就有人想跟上。',eye:'你能把犹豫的时刻变成清楚而舒服的选择。',why:'你的主见、行动力与亲和力，吸引喜欢共同出发的人。',gift:'你提出方向时，也会照顾同行者的步调。',egg:'“跟着这个人试一次，好像会有好故事。”'},
+{name:'慢热观察型',quote:'你留了一点谜，恰好让人想读下去。',eye:'你不急着展开全部自己，却总有值得发现的层次。',why:'你的神秘感与细腻的生活观察，吸引愿意慢慢了解的人。',gift:'你的认真藏在细节里，熟悉后格外动人。',egg:'“先不急着问。下次见面，也许会发现新的一面。”'}];
+let index=0,answers=Array(raw.length).fill(null);const app=document.getElementById('app');
+function home(){app.innerHTML='<div class="fade"><div class="kicker">趣味关系好奇测试 · 25 个生活片段</div><div class="orb" aria-hidden="true"></div><h1 class="title">你容易吸引<br>什么样的恋人</h1><p class="lead">从说话、独处到与人相遇，在日常的小选择里，看看哪种人容易被你的气质吸引。跟着第一感觉走，大约 4 分钟。</p><div class="actions"><button class="btn" id="start">开始探索 →</button></div><p class="note">结果仅供趣味分享，不是社交魅力评价，也不是恋爱建议。</p></div>';document.getElementById('start').onclick=()=>{answers=Array(raw.length).fill(null);index=0;question()}}
+function question(){const q=raw[index];app.innerHTML='<div class="fade"><div class="top"><span>生活里的你</span><span>'+String(index+1).padStart(2,'0')+' / 25</span></div><div class="track" role="progressbar" aria-valuenow="'+index+'" aria-valuemin="0" aria-valuemax="25" aria-label="答题进度"><div class="bar" style="width:'+(index/raw.length*100)+'%"></div></div><div class="kicker">凭第一感觉选择即可</div><h2 class="question">'+q[0]+'</h2><div class="choices">'+q.slice(1).map((s,j)=>'<button class="choice" data-i="'+j+'"><span class="letter">'+('甲乙丙丁'[j])+'</span><span>'+s+'</span></button>').join('')+'</div><button class="btn ghost back" id="back">'+(index?'上一题':'返回首页')+'</button></div>';app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{answers[index]=Number(b.dataset.i);if(index===raw.length-1)result();else{index++;question()}});document.getElementById('back').onclick=()=>{if(index){index--;question()}else home()}}
+function scores(){const s=Array(7).fill(0);answers.forEach((a,i)=>{if(a===null)return;const base=[[0,4],[1,6],[2,5],[3,0]][a];s[base[0]]+=2;s[base[1]]+=1;const bonus=[6,2,5,1,3][i%5];if(a===(i%4))s[bonus]++});return s}
+function match(s){const weighted=[s[5]*1.1+s[2]*.75,s[0]*1.05+s[4]*.85,s[3]*1.2+s[0]*.35,s[2]*1.1+s[1]*.65,s[6]*1.2+s[5]*.45,s[5]*.9+s[0]*.6+s[3]*.35,s[1]*1.15+s[6]*.55];return weighted.indexOf(Math.max(...weighted))}
+function result(){const p=profiles[match(scores())];app.innerHTML='<div class="result fade"><div class="kicker">你的吸引力画像 · 趣味结果</div><div class="orb" aria-hidden="true"></div><div class="note">容易被你吸引的恋人</div><h1 class="type">'+p.name+'</h1><div class="quote">“'+p.quote+'”</div><div class="details"><div class="detail"><b>对方眼中的你</b>'+p.eye+'</div><div class="detail"><b>匹配理由</b>'+p.why+'</div><div class="detail"><b>隐藏优势</b>'+p.gift+'</div><div class="detail egg"><b>趣味彩蛋 · 第一次见你时的内心独白</b>'+p.egg+'</div></div><button class="btn" id="again">重新测试</button><p class="note">可以截图保存这张结果卡，分享给朋友。<br>趣味测试，不构成关系判断或恋爱指导。</p></div>';document.getElementById('again').onclick=home;window.scrollTo({top:0,behavior:'smooth'})}home();
+</script></body></html>
+
